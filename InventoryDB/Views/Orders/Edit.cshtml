@@ -1,0 +1,35 @@
+﻿@model InventoryDB.Models.Order
+@using InventoryDB.Models
+
+<h2>Edit Order</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Customer</label>
+        <select asp-for="CustomerId" class="form-control">
+            @if (ViewBag.Customers != null)
+            {
+                @foreach (var customer in (List<Customer>)ViewBag.Customers)
+                {
+                    <option value="@customer.Id">@customer.Name</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="TotalAmount"></label>
+        <input asp-for="TotalAmount" class="form-control" />
+        <span asp-validation-for="TotalAmount" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Status"></label>
+        <input asp-for="Status" class="form-control" />
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+</form>
